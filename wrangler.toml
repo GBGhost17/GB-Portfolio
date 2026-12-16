@@ -1,0 +1,6 @@
+name = "gbghost-portfolio"
+compatibility_date = "2026-11-24"
+
+[[kv_namespaces]]
+binding = "CHAT_LIMIT_KV"
+id = "local-dev-kv"

@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Unified Deep Emerald-Black Palette (Xanh Đen) for both GUI & CLI */
+  --bg-primary: #030706;
+  --bg-secondary: #07110e;
+  --bg-card: #091612;
+
+  --text-primary: #ecfdf5;
+  --text-secondary: #a7f3d0;
+  --text-muted: #6ee7b7;
+
+  --accent-cyan: #22d3ee;
+  --accent-emerald: #10b981;
+
+  --border-subtle: rgba(16, 185, 129, 0.16);
+  --border-strong: rgba(16, 185, 129, 0.45);
+
+  --radius-card: 0.75rem;
+  --glow-shadow: 0 0 36px -14px rgba(16, 185, 129, 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+.bg-emerald-grid {
+  background-size: 32px 32px;
+  background-image: linear-gradient(to right, rgba(16, 185, 129, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.045) 1px, transparent 1px);
+}
+
+.theme-card {
+  border-radius: var(--radius-card);
+  box-shadow: var(--glow-shadow);
+}
+
+/* Custom thin scrollbar for CLI viewport */
+.cli-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.cli-scrollbar::-webkit-scrollbar-track {
+  background: #030706;
+}
+.cli-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.3);
+  border-radius: 3px;
+}
+.cli-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.55);
+}
+
+/* Cursor Ambient Spotlight for GUI Mode */
+.cursor-spotlight-layer {
+  --mouse-x: -9999px;
+  --mouse-y: -9999px;
+  background: radial-gradient(
+    275px circle at var(--mouse-x) var(--mouse-y),
+    rgba(16, 185, 129, 0.25),
+    rgba(34, 211, 238, 0.04) 40%,
+    transparent 75%
+  );
+  will-change: background;
+}
